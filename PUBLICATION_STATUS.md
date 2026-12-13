@@ -21,3 +21,9 @@ Dataset ZIP: 32,957,930 bytes; SHA-256 `5503589af433dd2cadcfc828d368d746982b2f11
 Evidence is preserved in docs/publication_verification.json, research/local_verification.json, research/hosted_verification.json and research/publication_manifest.json. Temporary API connection resets occurred during verification; a subsequent public REST read succeeded and all five digest comparisons passed. No credentials were exposed or stored in the repository.
 
 The requested source, study, results website, manuscript and release are published. The public site is static; the Streamlit application runs locally. Real-animal validation, actual upstream DLC/SLEAP recordings, browser file-picker/video playback checks and the previously denied local browser report download remain outside verified claims. Local Docker remains unavailable, but hosted Docker build and runtime health passed. No private data, environments, caches or executable model registry were committed.
+
+## Manuscript revision 2
+
+The user requested a more professional paper style. The manuscript was revised from nine pages / 3,322 whitespace-delimited words to five pages / 2,228 words. Changes include a shorter title, tighter exposition, serif typography, numbered equations, unshaded tables, compact labeled figures, hanging references and a matching web reading layout. Synthetic-study limits, post hoc diagnostic labeling and AI-assistance disclosure remain explicit.
+
+All five rendered PDF pages were inspected. Ruff check/format and the publication audit passed (23 artifact hashes, 19 local links). The aggregate results, replicate results, study summary, execution protocol, fixed protocol and failure-mode counts retained their exact previous SHA-256 values. The scientific pipeline and application tests were not changed. Revision assets are published alongside the original release artifacts so the first manuscript remains available.

@@ -70,7 +70,7 @@ Accessible deliverables: outputs/verified-demo/report.html, bundle.zip and manif
 | Isolated public GitHub repository | Abhi190702/animal-behavior-intelligence-lab; source pushed on codex/publication; parent Desktop Git unchanged | passed |
 | Large generated sample dataset | 100 noise realizations, 540,000 observation rows plus 540,000 truth rows; ZIP 32,957,930 bytes, stored SHA-256 verified | passed; one fixed trajectory, not animal diversity |
 | Complete prespecified experiment | 1,800 configurations, 100 checkpoints, source hashes, 144 aggregate metric rows and paired bootstrap contrasts | passed |
-| Research paper and explanation | nine-page PDF, Markdown/HTML, figures, references, data card and plain-language guide; rendered pages visually reviewed | passed; technical manuscript, not peer reviewed |
+| Research paper and explanation | five-page revision-2 PDF, Markdown/HTML, figures, references, data card and plain-language guide; all rendered pages visually reviewed | passed; technical manuscript, not peer reviewed |
 | Local application and statistical tests | final 117 passed, no failures/errors/skips, 211.15 s | passed |
 | Publication integrity | 21 artifact hashes, expected seed/settings/support bounds, 16 local links; Git-blob hashes matched too | passed |
 | Hosted verification on published study commit | CI run 49077627809; Windows/Linux 3.11/3.13, extras, study smoke/artifact audit and Docker health | passed |

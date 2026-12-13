@@ -1,0 +1,19 @@
+.paper-page{background:#fff;color:#171717}
+.paper-page main{max-width:920px;padding:24px}
+.paper-page nav{border-bottom:1px solid #bbb;padding-bottom:14px;margin-bottom:28px}
+.paper-page nav a{font:13px system-ui,sans-serif;font-weight:400;padding:0 16px 0 0;color:#444;text-decoration:underline}
+.paper-page article{max-width:780px;padding:0 20px 30px;font:18px/1.58 Georgia,'Times New Roman',serif}
+.paper-page article h1{font:700 34px/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.3px;margin:0 0 18px;color:#111}
+.paper-page article h2{font-size:22px;color:#111;line-height:1.25;margin:1.7em 0 .55em}
+.paper-page article h3{font-size:18px;line-height:1.3;margin:1.25em 0 .5em;color:#111}
+.paper-page article p{margin:.6em 0;text-align:justify}
+.paper-page article .byline{font-size:16px;text-align:left;margin-bottom:3px}
+.paper-page article .manuscript-meta{font:12px/1.6 system-ui,sans-serif;color:#555;text-align:left;margin-bottom:28px}
+.paper-page article .caption{font-size:14px;line-height:1.45;text-align:left;margin-top:7px;margin-bottom:24px}
+.paper-page article table{font-size:14px;border-top:1.5px solid #222;border-bottom:1.5px solid #222;margin-top:22px}
+.paper-page article th{background:none;border-bottom:1px solid #555;font-weight:bold;text-align:right}
+.paper-page article td{text-align:right;border:0;padding:7px 8px}
+.paper-page article img{display:block;margin:18px auto 6px}
+.paper-page article li{font-size:15px;line-height:1.5;margin-bottom:10px}
+@media(max-width:600px){.paper-page main{padding:18px 12px}.paper-page article{padding:0;font-size:17px}.paper-page article h1{font-size:28px}.paper-page article p{text-align:left}.paper-page article table{display:block;overflow-x:auto;font-size:12px}}
+@media print{.paper-page main,.paper-page article{max-width:none;padding:0}.paper-page article{font-size:11pt}.paper-page nav{display:none}}

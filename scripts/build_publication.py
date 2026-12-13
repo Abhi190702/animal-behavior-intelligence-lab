@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import html
 import json
 import re
 import shutil
@@ -14,19 +13,7 @@ import markdown
 import matplotlib
 import numpy as np
 import pandas as pd
-from pypdf import PdfReader
-from reportlab.lib import colors
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import inch
-from reportlab.platypus import (
-    Image,
-    KeepTogether,
-    Paragraph,
-    SimpleDocTemplate,
-    Spacer,
-    Table,
-    TableStyle,
-)
+from paper_layout import make_pdf
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -39,120 +26,6 @@ REPO = "https://github.com/Abhi190702/animal-behavior-intelligence-lab"
 
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def paragraph_markup(text):
-    text = html.escape(text)
-    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-    return re.sub(r"`(.+?)`", r'<font name="Courier" size="8">\1</font>', text)
-
-
-def make_pdf(text, output):
-    styles = getSampleStyleSheet()
-    styles.add(
-        ParagraphStyle(
-            "PaperBody",
-            fontName="Helvetica",
-            fontSize=10,
-            leading=14.5,
-            spaceAfter=8,
-            textColor=colors.HexColor("#243348"),
-        )
-    )
-    styles["Title"].fontSize = 23
-    styles["Title"].leading = 28
-    styles["Title"].textColor = colors.HexColor("#123c48")
-    styles["Heading1"].fontSize = 15
-    styles["Heading1"].spaceBefore = 15
-    styles["Heading1"].textColor = colors.HexColor("#0c6b70")
-    styles["Heading2"].fontSize = 11.5
-    story = []
-    for block in text.split("\n\n"):
-        block = block.strip()
-        if not block:
-            continue
-        if block.startswith("!["):
-            path = re.search(r"\]\((.+?)\)", block).group(1)
-            im = Image(str(RESEARCH / path))
-            scale = min(6.5 * inch / im.imageWidth, 4.7 * inch / im.imageHeight)
-            im.drawWidth, im.drawHeight = im.imageWidth * scale, im.imageHeight * scale
-            im.keepWithNext = True
-            after = Spacer(1, 8)
-            after.keepWithNext = True
-            story.extend([Spacer(1, 8), im, after])
-        elif block.startswith("|"):
-            rows = [
-                line.strip().strip("|").split("|")
-                for line in block.splitlines()
-                if not re.match(r"^\|[\s:|\-]+\|$", line)
-            ]
-            cells = [
-                [Paragraph(paragraph_markup(c.strip()), styles["PaperBody"]) for c in row]
-                for row in rows
-            ]
-            table = Table(
-                cells,
-                colWidths=[1.05 * inch, 0.8 * inch, 0.8 * inch, 1.1 * inch, 1.1 * inch, 1.1 * inch],
-                repeatRows=1,
-                splitByRow=0,
-            )
-            table.setStyle(
-                TableStyle(
-                    [
-                        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e3efee")),
-                        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                        ("LINEBELOW", (0, 0), (-1, 0), 0.6, colors.HexColor("#0c6b70")),
-                        (
-                            "ROWBACKGROUNDS",
-                            (0, 1),
-                            (-1, -1),
-                            [colors.white, colors.HexColor("#f4f7f9")],
-                        ),
-                        ("TOPPADDING", (0, 0), (-1, -1), 5),
-                        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-                    ]
-                )
-            )
-            if story and getattr(getattr(story[-1], "style", None), "name", None) == "Heading2":
-                heading = story.pop()
-                story.extend([KeepTogether([heading, table]), Spacer(1, 10)])
-            else:
-                story.extend([table, Spacer(1, 10)])
-        else:
-            style = "PaperBody"
-            for prefix, candidate in [("### ", "Heading2"), ("## ", "Heading1"), ("# ", "Title")]:
-                if block.startswith(prefix):
-                    block, style = block[len(prefix) :], candidate
-                    break
-            story.append(Paragraph(paragraph_markup(block.replace("\n", " ")), styles[style]))
-
-    def footer(canvas, doc):
-        canvas.saveState()
-        canvas.setStrokeColor(colors.HexColor("#cad7db"))
-        canvas.line(54, 42, 558, 42)
-        canvas.setFont("Helvetica", 8)
-        canvas.setFillColor(colors.HexColor("#536679"))
-        canvas.drawString(
-            54, 29, "ABIL | Synthetic methods study | Technical manuscript, not peer reviewed"
-        )
-        canvas.drawRightString(558, 29, str(doc.page))
-        canvas.restoreState()
-
-    SimpleDocTemplate(
-        str(output),
-        pagesize=(612, 792),
-        rightMargin=54,
-        leftMargin=54,
-        topMargin=48,
-        bottomMargin=55,
-        title="ABIL: coverage-aware movement analysis and synthetic sensitivity study",
-        author="ABIL project / Abhi190702",
-    ).build(story, onFirstPage=footer, onLaterPages=footer)
-    reader = PdfReader(output)
-    extracted = "\n".join(p.extract_text() for p in reader.pages)
-    if "{{" in extracted or "References" not in extracted or len(reader.pages) < 5:
-        raise ValueError("Incomplete PDF content")
-    return len(reader.pages)
 
 
 def build(study):
@@ -174,15 +47,37 @@ def build(study):
     figures.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update(
         {
-            "font.size": 11,
+            "font.family": "DejaVu Serif",
+            "font.size": 9,
+            "mathtext.fontset": "stix",
             "axes.spines.top": False,
             "axes.spines.right": False,
-            "axes.labelcolor": "#243348",
-            "text.color": "#243348",
+            "axes.labelcolor": "#171717",
+            "text.color": "#171717",
+            "axes.linewidth": 0.6,
+            "xtick.labelsize": 8,
+            "ytick.labelsize": 8,
         }
     )
-    fig, grid = plt.subplots(2, 2, figsize=(8, 6))
-    axes = grid.flatten()[:3]
+    equations = {
+        "motion": [
+            r"$d_i=\|\hat{\mathbf{p}}_{i+1}-\hat{\mathbf{p}}_i\|_2,\quad"
+            r"U=\sum_{i\in I}\Delta t_i,\quad D=\sum_{i\in I}d_i,\quad \bar{v}=D/U.$"
+        ],
+        "errors": [
+            r"$\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i\in V}"
+            r"\|\hat{\mathbf{p}}_i-\mathbf{p}_i\|_2^2},$",
+            r"$\mathrm{Bias}\;(\%)=100\,\frac{D-D_{\mathrm{truth}}}{D_{\mathrm{truth}}}.$",
+        ],
+    }
+    for number, (name, lines) in enumerate(equations.items(), 1):
+        eq = plt.figure(figsize=(6.7, 0.58 * len(lines)))
+        for i, line in enumerate(lines):
+            eq.text(0.48, 1 - (i + 0.5) / len(lines), line, ha="center", va="center", fontsize=12)
+        eq.text(0.99, 0.5, f"({number})", ha="right", va="center", fontsize=10)
+        eq.savefig(figures / f"equation-{name}.png", dpi=300, facecolor="white")
+        plt.close(eq)
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.15))
     for ax, metric, label in zip(
         axes,
         ["coordinate_rmse_px", "path_bias_percent", "coverage_fraction"],
@@ -206,39 +101,40 @@ def build(study):
                     marker="o" if gap is None else "s",
                     linestyle="-" if gap is None else "--",
                     capsize=3,
-                    color=["#305fbd", "#d97621", "#087f83"][ti],
-                    label=f"score {threshold}; gap {'off' if gap is None else '0.2 s'}",
+                    color=["#999999", "#284e70", "#995b32"][ti],
+                    markersize=3.5,
+                    linewidth=1,
+                    label=f"c = {threshold}; gap {'off' if gap is None else '0.2 s'}",
                 )
-        ax.set(xlabel="Median window (s; 0 = off)", ylabel=label)
-        ax.grid(alpha=0.15)
+        ax.set(xlabel="Median window (s)", ylabel=label, xticks=[0, 0.1, 0.3])
+        ax.grid(alpha=0.15, linewidth=0.4)
+    for label, ax in zip("ABC", axes):
+        ax.set_title(label, loc="left", fontweight="bold", fontsize=11, pad=7)
     handles, labels = axes[0].get_legend_handles_labels()
-    grid[1, 1].axis("off")
-    grid[1, 1].legend(handles, labels, fontsize=10, loc="center", frameon=False)
-    fig.suptitle("100 noise realizations of one fixed synthetic trajectory", fontsize=13)
-    fig.tight_layout()
-    fig.savefig(figures / "preprocessing.png", dpi=180)
+    fig.legend(handles, labels, fontsize=7.5, loc="lower center", frameon=False, ncol=3)
+    fig.subplots_adjust(left=0.075, right=0.99, top=0.88, bottom=0.32, wspace=0.55)
+    fig.savefig(figures / "preprocessing.png", dpi=300)
     fig.savefig(figures / "preprocessing.pdf")
     plt.close(fig)
-    fig, ax = plt.subplots(figsize=(8, 4.7))
-    for threshold, color in [(0.5, "#305fbd"), (0.8, "#d97621"), (0.95, "#087f83")]:
+    fig, ax = plt.subplots(figsize=(6.7, 2.8))
+    for threshold, color in [(0.5, "#999999"), (0.8, "#284e70"), (0.95, "#995b32")]:
         part = raw[raw.confidence_threshold == threshold]
         ax.scatter(
             part.coverage_fraction * 100,
             part.coordinate_rmse_px,
-            s=12,
-            alpha=0.35,
+            s=9,
+            alpha=0.4,
             color=color,
-            label=f"Score threshold {threshold}",
+            label=f"Confidence {threshold}",
         )
     ax.set(
         xlabel="Processed coverage (%)",
         ylabel="Coordinate RMSE (px)",
-        title="Error and retained time must be read together",
     )
-    ax.legend(fontsize=9)
-    ax.grid(alpha=0.15)
+    ax.legend(fontsize=8, frameon=False)
+    ax.grid(alpha=0.15, linewidth=0.4)
     fig.tight_layout()
-    fig.savefig(figures / "coverage_error.png", dpi=180)
+    fig.savefig(figures / "coverage_error.png", dpi=300)
     fig.savefig(figures / "coverage_error.pdf")
     plt.close(fig)
 
@@ -306,14 +202,11 @@ def build(study):
     if counts["failures"] or counts["errors"] or counts["skipped"]:
         raise ValueError("Publication requires all-extras suite with no failures or skips")
     values["verification_text"] = (
-        f"The final local all-extras suite executed {counts['tests']} tests with zero failures, "
-        "errors or skips on Windows with Python 3.13.2. A prior isolated core-only wheel "
-        "verification passed 99 tests with 12 expected optional-dependency skips. CLI demo, "
-        "analysis, sensitivity, reports, synthetic ML and local video overlay workflows were "
-        "executed. Hosted CI and Pages status are recorded separately in PUBLICATION_STATUS.md. "
-        "The local Docker engine was unavailable; a separate hosted Docker build, CLI doctor "
-        "and running dashboard health check subsequently passed. A browser report "
-        "download was denied by its permission gate; no workaround was attempted."
+        f"The local suite passed {counts['tests']} tests without failures or skips "
+        "(Windows, Python 3.13.2). Hosted checks passed on Windows and Linux with "
+        "Python 3.11 and 3.13, including optional modules, publication integrity and "
+        "Docker startup. Detailed execution records and verification boundaries are "
+        "retained in PUBLICATION_STATUS.md."
     )
     text = (RESEARCH / "paper.template.md").read_text(encoding="utf-8")
     for key, value in values.items():
@@ -350,12 +243,39 @@ def build(study):
         shutil.copy2(RESEARCH / name, SITE / name)
     shutil.copy2(ROOT / "outputs/verified-demo/report.html", SITE / "example-report.html")
     body = markdown.markdown(text, extensions=["tables", "fenced_code"])
+    body = re.sub(r"<p>((?:Figure|Table) \d+\.)", r'<p class="caption"><strong>\1</strong>', body)
+    body = body.replace(
+        "<p>Animal Behavior Intelligence Lab</p>",
+        '<p class="byline">Animal Behavior Intelligence Lab</p>',
+    )
+    body = body.replace("<p>Abhi190702", '<p class="manuscript-meta">Abhi190702')
+    paper_css = """.paper-page{background:#fff;color:#171717}
+.paper-page main{max-width:920px;padding:24px}
+.paper-page nav{border-bottom:1px solid #bbb;padding-bottom:14px;margin-bottom:28px}
+.paper-page nav a{font:13px system-ui,sans-serif;font-weight:400;padding:0 16px 0 0;color:#444;text-decoration:underline}
+.paper-page article{max-width:780px;padding:0 20px 30px;font:18px/1.58 Georgia,'Times New Roman',serif}
+.paper-page article h1{font:700 34px/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.3px;margin:0 0 18px;color:#111}
+.paper-page article h2{font-size:22px;color:#111;line-height:1.25;margin:1.7em 0 .55em}
+.paper-page article h3{font-size:18px;line-height:1.3;margin:1.25em 0 .5em;color:#111}
+.paper-page article p{margin:.6em 0;text-align:justify}
+.paper-page article .byline{font-size:16px;text-align:left;margin-bottom:3px}
+.paper-page article .manuscript-meta{font:12px/1.6 system-ui,sans-serif;color:#555;text-align:left;margin-bottom:28px}
+.paper-page article .caption{font-size:14px;line-height:1.45;text-align:left;margin-top:7px;margin-bottom:24px}
+.paper-page article table{font-size:14px;border-top:1.5px solid #222;border-bottom:1.5px solid #222;margin-top:22px}
+.paper-page article th{background:none;border-bottom:1px solid #555;font-weight:bold;text-align:right}
+.paper-page article td{text-align:right;border:0;padding:7px 8px}
+.paper-page article img{display:block;margin:18px auto 6px}
+.paper-page article li{font-size:15px;line-height:1.5;margin-bottom:10px}
+@media(max-width:600px){.paper-page main{padding:18px 12px}.paper-page article{padding:0;font-size:17px}.paper-page article h1{font-size:28px}.paper-page article p{text-align:left}.paper-page article table{display:block;overflow-x:auto;font-size:12px}}
+@media print{.paper-page main,.paper-page article{max-width:none;padding:0}.paper-page article{font-size:11pt}.paper-page nav{display:none}}
+"""
+    (SITE / "paper.css").write_text(paper_css, encoding="utf-8")
     css = """*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#203341;font:17px/1.65 system-ui,sans-serif}a{color:#006f74}header{background:#123c48;color:white;padding:64px max(6vw,24px)}header p{max-width:780px;color:#d7e8e9}h1{font-size:clamp(30px,4vw,54px);line-height:1.13;max-width:950px}h2{color:#125965;margin-top:2em}main{max-width:1100px;margin:auto;padding:32px 24px}article{max-width:850px;margin:auto;background:white;padding:40px}article h1{font-size:32px}img{max-width:100%;height:auto}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{background:white;color:#125965;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600}.badge{font-size:13px;letter-spacing:.1em;text-transform:uppercase}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}.card{background:white;border:1px solid #d7e1e5;border-radius:10px;padding:22px}.card strong{display:block;font-size:30px;color:#006f74}.note{border-left:4px solid #e1a349;padding:16px 22px;background:#fff6e6}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #dae3e7}th{background:#e6eff0}footer{padding:32px 24px;text-align:center;font-size:14px;color:#536679}code{overflow-wrap:anywhere;font-size:.85em} @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}article{padding:20px}main{padding:22px 14px}} @media print{nav,header,footer{display:none}article{padding:0}body{background:white}}"""
     (SITE / "style.css").write_text(css, encoding="utf-8")
     head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css">'
     (SITE / "paper.html").write_text(
         head
-        + '<title>ABIL technical manuscript</title></head><body><main><nav><a href="index.html">Results home</a><a href="paper.pdf">PDF paper</a></nav><article>'
+        + '<link rel="stylesheet" href="paper.css"><title>Preprocessing bias in animal tracking</title></head><body class="paper-page"><main><nav><a href="index.html">Results home</a><a href="paper.pdf">Download manuscript PDF</a></nav><article>'
         + body
         + "</article></main></body></html>",
         encoding="utf-8",
