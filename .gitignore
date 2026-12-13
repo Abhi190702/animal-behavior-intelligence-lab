@@ -1,0 +1,17 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-*/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+data/
+outputs/
+.abil/
+.env
+*.log
+tmp/
+research/publication-artifacts.zip
+research/pdf-review/

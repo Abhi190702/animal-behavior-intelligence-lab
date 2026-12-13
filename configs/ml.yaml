@@ -1,0 +1,25 @@
+# These are software-demo defaults, not biological recommendations.
+analysis:
+  selection:
+    keypoint: center
+  timing:
+    expected_frame_step: 1
+    max_interval_s: 0.2
+  confidence:
+    threshold: 0.8
+    missing_policy: allow
+  interpolation:
+    enabled: false
+  smoothing:
+    method: none
+  limits:
+    ml_workers: 1
+windows:
+  duration_s: 2.0
+  minimum_observed_coverage: 0.8
+  minimum_annotation_coverage: 0.8
+  minimum_label_dominance: 0.8
+labels: [rest, movement, turn]
+seed: 42
+trees: 80
+workers: 1

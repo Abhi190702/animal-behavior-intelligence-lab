@@ -1,0 +1,14 @@
+.git
+.venv*
+__pycache__
+.pytest_cache
+.ruff_cache
+data
+outputs
+.abil
+dist
+build
+*.egg-info
+.env
+*.log
+ABIL_CODEX_MASTER_PROMPT.md

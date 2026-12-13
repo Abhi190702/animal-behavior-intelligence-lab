@@ -1,0 +1,11 @@
+# Export and reproducibility contract
+
+An analysis export contains seven required artifacts and a ZIP of the same contents. `report.html` embeds Plotly JavaScript once and embeds all data; it does not need a CDN, browser rendering service or PDF engine. Imported titles/text are escaped. CSV text fields protect spreadsheet formula prefixes without changing genuine numeric negative coordinates.
+
+`processed_samples.csv` preserves source rows, raw and pre-smoothing coordinates, processed pixels, native confidence, overlapping quality flags, rejection reasons, observed/processed validity, raw/final segment IDs and sample zones. `interval_metrics.csv` preserves every elapsed interval, even invalid ones. Units and availability are in summary/manifest metadata. `behavior_bouts.csv` distinguishes heuristic thresholds from short-bout abstention and unobserved tracking.
+
+`summary.json` holds numerical results and denominators, quality, spatial/state output and warnings. Undefined numerical values are JSON null or empty CSV cells, never NaN or infinity. `config_resolved.json` includes selected identifiers and computed timing/filter settings. `manifest.json` records schema and pipeline version, deterministic analysis identity, source hashes, mapping, time/frame conventions, transforms, provenance, dependency versions, export time and checksums of output artifacts. The manifest is excluded from its own checksum recursion; the enclosing ZIP is checked independently.
+
+Analysis identities include dataset content, import settings/provenance and resolved numerical configuration, but not export path or generation timestamp. Renaming an output directory preserves identity and values. Files are prepared in an owned temporary directory before completion. Existing unrelated directories are not overwritten. Explicit overwrite is restricted to recognized completed exports.
+
+The ZIP has fixed safe relative member names and does not contain source videos or arbitrary uploaded files. Experiment tables/configurations and model cards may accompany workflows where applicable. Keep manifests with results when sharing them. Missing provenance/license information remains unknown; a local filepath is never automatically followed from metadata.

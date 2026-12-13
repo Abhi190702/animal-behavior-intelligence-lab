@@ -1,0 +1,49 @@
+selection:
+  recording_id: null
+  animal_id: null
+  keypoint: null
+timing:
+  expected_frame_step: 1
+  max_interval_s: null
+  insert_missing_rows: true
+confidence:
+  threshold: null
+  missing_policy: allow
+outliers:
+  max_speed: null
+  unit: px/s
+interpolation:
+  enabled: false
+  max_gap_s: 0.2
+  include_outliers: false
+smoothing:
+  method: none
+  window_s: 0.1
+  polynomial_order: 2
+  regularity_tolerance: 0.01
+  resolved_windows: []
+calibration:
+  cm_per_px: null
+  known_length_cm: null
+  measured_length_px: null
+arena:
+  bounds: null
+  center_width_fraction: 0.5
+  center_height_fraction: 0.5
+  custom_zones: []
+  bins: 25
+behavior:
+  enter_immobility: 2.0
+  exit_immobility: 3.0
+  hysteresis: true
+  speed_unit: px/s
+  turning_threshold_rad_s: 1.0
+  heading_min_speed: 0.0
+  minimum_bout_s: 0.0
+limits:
+  tracking_bytes: 104857600
+  video_bytes: 524288000
+  max_rows: 2000000
+  max_sensitivity_configs: 36
+  preview_frames: 5000
+  ml_workers: 1
