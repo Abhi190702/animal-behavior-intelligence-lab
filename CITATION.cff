@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite this software and identify the accompanying study as synthetic and not peer reviewed."
+title: "Animal Behavior Intelligence Lab"
+type: software
+version: 0.1.0
+date-released: 2026-12-13
+authors:
+  - name: "Animal Behavior Intelligence Lab contributors"
+repository-code: "https://github.com/Abhi190702/animal-behavior-intelligence-lab"
+license: MIT
+abstract: "Reproducible movement analysis from animal pose predictions, with a synthetic measurement-error benchmark."

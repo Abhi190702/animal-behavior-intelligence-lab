@@ -6,9 +6,17 @@ ABIL is a local Streamlit research prototype for one selected animal and landmar
 
 The complete demo works offline after installation, without a GPU, model, video or external account. Its observations and truth are explicitly synthetic and stored separately. This is not a validated diagnostic or neuroscience instrument.
 
+## Research results and sample data
+
+[Research result site](https://Abhi190702.github.io/animal-behavior-intelligence-lab/) · [Technical manuscript](research/paper.md) · [PDF paper](research/paper.pdf) · [Plain-language explanation](research/UNDERSTANDING_THE_PAPER.md) · [Dataset and release](https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/tag/v0.1.0)
+
+The publication study evaluates 100 independent noise realizations of **one fixed synthetic trajectory**, with 18 settings per replicate. The dataset contains 540,000 observation rows and 540,000 separate truth rows. These are not real animals or 100 independent motion patterns. See the [fixed protocol](research/PROTOCOL.md) and [actual publication status](PUBLICATION_STATUS.md) before interpreting completion claims.
+
+One complete recording is included in `examples/synthetic-recording`; the full dataset is distributed as a release asset. The public website hosts results and an interactive report. The Streamlit application runs locally and is not hosted by GitHub Pages.
+
 ## Install and launch
 
-Python 3.11 or later is the declared target. Development and local checks use **Windows x64 / CPython 3.13.2**. Linux and 3.11 CI jobs are supplied; a hosted CI run has not been performed. Existing environments should not be reused for installation.
+Python 3.11 or later is the declared target. Development and local checks use **Windows x64 / CPython 3.13.2**. The [initial hosted CI run](https://github.com/Abhi190702/animal-behavior-intelligence-lab/actions/runs/49076279809) passed the Windows/Linux and Python 3.11/3.13 matrix plus optional tests. See PUBLICATION_STATUS.md for final revision evidence. Existing environments should not be reused for installation.
 
 Windows PowerShell, from the repository directory:
 
@@ -31,6 +39,19 @@ python3.11 -m venv .venv
 ```
 
 For the core application alone, install `-e .`; development checks use `-e '.[dev]'`. Optional extras are `poseio` (h5py), `video` (one headless OpenCV distribution), and `ml` (scikit-learn/joblib). They load only at feature boundaries. Never install competing OpenCV distributions together.
+
+To reproduce the complete study and paper, add the `research` extra, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e '.[dev,poseio,video,ml,research]'
+.\.venv\Scripts\python.exe scripts/run_publication_study.py --output outputs/reproduced-study --replicates 100 --workers 4
+.\.venv\Scripts\python.exe -m pytest -q --basetemp .pytest-publication --junitxml=outputs/pytest-publication.xml
+.\.venv\Scripts\python.exe -m abil demo --output data/verified-demo --seed 42
+.\.venv\Scripts\python.exe -m abil analyze --input data/verified-demo/tracking.csv --metadata data/verified-demo/metadata.json --config data/verified-demo/demo.yaml --output outputs/verified-demo
+.\.venv\Scripts\python.exe scripts/build_publication.py --study outputs/reproduced-study
+```
+
+Use new demo/report output directories if those paths already contain results. On POSIX replace the interpreter path with `.venv/bin/python`. Figure/PDF dependencies are optional and do not affect the core application. Exact paper-rendering versions are in `research/requirements.txt`.
 
 `constraints-windows-py313-all.txt` records resolved packages from this project's isolated Windows 3.13 environment, with all extras and development tools. It is not a universal lock. To reproduce that specific environment, add `-c constraints-windows-py313-all.txt` to installation. Other platforms should resolve compatible packages afresh and run their own checks.
 

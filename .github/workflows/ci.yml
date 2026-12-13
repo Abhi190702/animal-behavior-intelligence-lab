@@ -28,3 +28,33 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -e '.[dev,poseio,ml,video]'
       - run: python -m pytest -q -m 'poseio or ml or video' --basetemp .pytest-extras-tmp
+  study-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev]'
+      - run: python scripts/run_publication_study.py --output outputs/study-smoke --replicates 2 --workers 2
+      - name: Verify complete smoke results
+        run: |
+          python -c "import json; from pathlib import Path; s=json.loads(Path('outputs/study-smoke/study_summary.json').read_text()); assert s['status']=='complete' and s['configurations_executed']==36"
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t abil:ci .
+      - run: docker run --rm abil:ci python -m abil doctor
+      - name: Start and check dashboard health
+        shell: bash
+        run: |
+          docker run -d --name abil-ci -p 127.0.0.1:8501:8501 abil:ci
+          trap 'docker logs abil-ci; docker stop abil-ci' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

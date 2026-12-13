@@ -1,6 +1,8 @@
 include app.py BUILD_PLAN.md BUILD_STATUS.md ACCEPTANCE_MATRIX.md CONTRIBUTING.md CITATION.md Dockerfile compose.yaml constraints-windows-py313-all.txt
+include PUBLICATION_STATUS.md CITATION.cff
 recursive-include configs *.yaml
 recursive-include docs *.md
 recursive-include .streamlit *.toml
 recursive-include src/abil/defaults *.yaml
 recursive-include scripts *.py
+recursive-include research *.md *.txt
