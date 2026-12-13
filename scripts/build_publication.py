@@ -18,7 +18,15 @@ from pypdf import PdfReader
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import (
+    Image,
+    KeepTogether,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -68,7 +76,10 @@ def make_pdf(text, output):
             im = Image(str(RESEARCH / path))
             scale = min(6.5 * inch / im.imageWidth, 4.7 * inch / im.imageHeight)
             im.drawWidth, im.drawHeight = im.imageWidth * scale, im.imageHeight * scale
-            story.extend([Spacer(1, 8), im, Spacer(1, 8)])
+            im.keepWithNext = True
+            after = Spacer(1, 8)
+            after.keepWithNext = True
+            story.extend([Spacer(1, 8), im, after])
         elif block.startswith("|"):
             rows = [
                 line.strip().strip("|").split("|")
@@ -83,6 +94,7 @@ def make_pdf(text, output):
                 cells,
                 colWidths=[1.05 * inch, 0.8 * inch, 0.8 * inch, 1.1 * inch, 1.1 * inch, 1.1 * inch],
                 repeatRows=1,
+                splitByRow=0,
             )
             table.setStyle(
                 TableStyle(
@@ -101,7 +113,11 @@ def make_pdf(text, output):
                     ]
                 )
             )
-            story.extend([table, Spacer(1, 10)])
+            if story and getattr(getattr(story[-1], "style", None), "name", None) == "Heading2":
+                heading = story.pop()
+                story.extend([KeepTogether([heading, table]), Spacer(1, 10)])
+            else:
+                story.extend([table, Spacer(1, 10)])
         else:
             style = "PaperBody"
             for prefix, candidate in [("### ", "Heading2"), ("## ", "Heading1"), ("# ", "Title")]:
@@ -158,14 +174,15 @@ def build(study):
     figures.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update(
         {
-            "font.size": 10,
+            "font.size": 11,
             "axes.spines.top": False,
             "axes.spines.right": False,
             "axes.labelcolor": "#243348",
             "text.color": "#243348",
         }
     )
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4.2))
+    fig, grid = plt.subplots(2, 2, figsize=(8, 6))
+    axes = grid.flatten()[:3]
     for ax, metric, label in zip(
         axes,
         ["coordinate_rmse_px", "path_bias_percent", "coverage_fraction"],
@@ -194,7 +211,9 @@ def build(study):
                 )
         ax.set(xlabel="Median window (s; 0 = off)", ylabel=label)
         ax.grid(alpha=0.15)
-    axes[0].legend(fontsize=7, loc="best")
+    handles, labels = axes[0].get_legend_handles_labels()
+    grid[1, 1].axis("off")
+    grid[1, 1].legend(handles, labels, fontsize=10, loc="center", frameon=False)
     fig.suptitle("100 noise realizations of one fixed synthetic trajectory", fontsize=13)
     fig.tight_layout()
     fig.savefig(figures / "preprocessing.png", dpi=180)
@@ -292,7 +311,8 @@ def build(study):
         "verification passed 99 tests with 12 expected optional-dependency skips. CLI demo, "
         "analysis, sensitivity, reports, synthetic ML and local video overlay workflows were "
         "executed. Hosted CI and Pages status are recorded separately in PUBLICATION_STATUS.md. "
-        "Docker execution was blocked by an unavailable local Docker engine. A browser report "
+        "The local Docker engine was unavailable; a separate hosted Docker build, CLI doctor "
+        "and running dashboard health check subsequently passed. A browser report "
         "download was denied by its permission gate; no workaround was attempted."
     )
     text = (RESEARCH / "paper.template.md").read_text(encoding="utf-8")
@@ -340,12 +360,6 @@ def build(study):
         + "</article></main></body></html>",
         encoding="utf-8",
     )
-    table = agg.pivot_table(
-        index=["confidence_threshold", "interpolation_gap_s", "median_window_s"],
-        columns="metric",
-        values="mean",
-        dropna=False,
-    ).reset_index()
     # Keep off interpolation visible: use a display copy rather than pivot's NaN index dropping.
     table = (
         raw.groupby(
@@ -374,6 +388,11 @@ def build(study):
 <p>Run the interactive application locally with <code>python -m streamlit run app.py</code>. This public site hosts static results and an interactive Plotly report; it does not accept private data uploads or host the Python dashboard.</p></main><footer>MIT-licensed project-generated data and software · Prepared 13 December 2026 · <a href="{REPO}/blob/codex/publication/PUBLICATION_STATUS.md">Verification and publication status</a></footer></body></html>"""
     (SITE / "index.html").write_text(index, encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
+    # Match the repository's LF contract so hashes survive Windows/Linux checkouts.
+    for folder in [RESEARCH, SITE]:
+        for path in folder.rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".txt", ".csv", ".json", ".html", ".css"}:
+                path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
     manifest = {
         "paper_pages": pages,
         "tests": counts,
@@ -382,7 +401,7 @@ def build(study):
             p.relative_to(RESEARCH).as_posix(): sha256(p)
             for p in sorted(RESEARCH.rglob("*"))
             if p.is_file()
-            and p.suffix in {".pdf", ".csv", ".json", ".png", ".md"}
+            and p.suffix in {".pdf", ".csv", ".json", ".png", ".md", ".txt"}
             and p.name != "publication_manifest.json"
             and "pdf-review" not in p.parts
         },

@@ -1,0 +1,34 @@
+{
+  "run_url": "https://github.com/Abhi190702/animal-behavior-intelligence-lab/actions/runs/49076560550",
+  "commit": "56bc0ec8b3e36e3533fa28bc401c5af1c308daa1",
+  "jobs": [
+    {
+      "name": "docker",
+      "conclusion": "success"
+    },
+    {
+      "name": "core (windows-latest, 3.13)",
+      "conclusion": "success"
+    },
+    {
+      "name": "extras",
+      "conclusion": "success"
+    },
+    {
+      "name": "core (ubuntu-latest, 3.11)",
+      "conclusion": "success"
+    },
+    {
+      "name": "study-smoke",
+      "conclusion": "success"
+    },
+    {
+      "name": "core (ubuntu-latest, 3.13)",
+      "conclusion": "success"
+    },
+    {
+      "name": "core (windows-latest, 3.11)",
+      "conclusion": "success"
+    }
+  ]
+}

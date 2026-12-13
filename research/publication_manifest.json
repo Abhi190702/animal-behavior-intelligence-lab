@@ -1,0 +1,33 @@
+{
+  "paper_pages": 9,
+  "tests": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "dataset_sha256": "5503589af433dd2cadcfc828d368d746982b2f1110865f4c0dac31f2c804ebd6",
+  "files": {
+    "aggregate_results.csv": "c8781a2a0b4121fd4ed5a446d8a194a7857bf3261c71f5a2036227c118b87d05",
+    "constraints-windows-py313-study.txt": "876c2c97726653d8d82c955a4ca61fddffc7c0e06cd588e91e9e5e949953a67e",
+    "DATA_CARD.md": "b244e63ec7eec72747f2b655a3a2642e8e4637b2384ab15a8f42ec2e8dbb2025",
+    "example_resolved_configs.json": "d311856eb1384af58e89a3c78d84b0a2fe94ce592bc197a0ca786db73b47f012",
+    "execution_protocol.json": "b75b340bf50796799d1cef5d18ac20b4edbfebe3055374167c5431df6ee59591",
+    "failure_mode_audit.json": "8556715cdaeae8f5f97a1f1864470327b9560d8f2ca70e3b49b6482cc9d12c82",
+    "figures/coverage_error.pdf": "40e1a9ea0a7ca88889ba08cc260768e4455e2e89dacf44726b001a13ee298218",
+    "figures/coverage_error.png": "69b08ba784da67ea4a6485907cc2a69557a32674a2dee83f34b696719f85ebcb",
+    "figures/preprocessing.pdf": "ede3526ec99cab96d147cef40ec0067053106bfeb77d75579fcacecfa8a668aa",
+    "figures/preprocessing.png": "68c72e8a38bf0c8d5ad82b52d3660416d3326936534d8ee6ee6fc2076c5a43ff",
+    "hosted_verification.json": "27788413f198a6e55dff689f45d2b6100ad833663cc0edc6d94a49381a3f3376",
+    "local_verification.json": "d2565c3c4945c499766e265fbcf06c6b396fb62b7bf00c575b9115c986a0a4ce",
+    "paper.md": "6bee44198ede371e71016c58759c7d50c681c019d92506d417ddc31635b60012",
+    "paper.pdf": "d6bcf88a28d50a022f27dca2f3127fb5d4899d31d3a66b3192c3d2f6270139fb",
+    "paper.template.md": "a8d4f40caac05f5e3f59ebfd7448981693d04b3f930bc71b3196727123dd38cf",
+    "PROTOCOL.md": "4cff11e96d811b40f76bec4964215f579b19536ca02cdca215f73b0c16d09b2b",
+    "RELEASE_NOTES.md": "285c1f8a5738d8b8b444631ef73bfe0b5929d693f384420e7380ed93d3b2af1e",
+    "replicate_results.csv": "f50dd773d88425908e185e5506e431b40376ec49294805f88c54f7128cbaf285",
+    "requirements.txt": "e52727b3a636fa4fed100cd03537d93f6f9d2c49803a0a46c4b95321ff127921",
+    "study_summary.json": "bbe5f45e97ff3269a0044a402d63f378a8586520ad51650ae708dc5d18afc6a1",
+    "UNDERSTANDING_THE_PAPER.md": "ee6df873b2c52ef39c1a6f5b8c8a01f1c18024d7b1ad39c1409f3bd58833ef0a"
+  }
+}

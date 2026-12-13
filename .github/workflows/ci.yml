@@ -40,6 +40,9 @@ jobs:
       - name: Verify complete smoke results
         run: |
           python -c "import json; from pathlib import Path; s=json.loads(Path('outputs/study-smoke/study_summary.json').read_text()); assert s['status']=='complete' and s['configurations_executed']==36"
+      - name: Audit committed publication artifacts
+        if: hashFiles('research/publication_manifest.json') != ''
+        run: python scripts/verify_publication.py
   docker:
     runs-on: ubuntu-latest
     steps:

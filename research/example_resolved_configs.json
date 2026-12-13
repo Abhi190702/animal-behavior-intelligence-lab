@@ -1,0 +1,1190 @@
+[
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.5
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "none",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.5
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.5
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.3
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.5
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "none",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.5
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.5
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.3
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.8
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "none",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.8
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.8
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.3
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.8
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "none",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.8
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.8
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.3
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.95
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "none",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.95
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.95
+    },
+    "interpolation": {
+      "enabled": false,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.3
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.95
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "none",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.95
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.1
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  },
+  {
+    "arena": {
+      "bins": 25,
+      "bounds": [
+        0.0,
+        640.0,
+        0.0,
+        480.0
+      ],
+      "center_height_fraction": 0.5,
+      "center_width_fraction": 0.5,
+      "custom_zones": []
+    },
+    "behavior": {
+      "enter_immobility": 5.0,
+      "exit_immobility": 8.0,
+      "heading_min_speed": 0.0,
+      "hysteresis": true,
+      "minimum_bout_s": 0.2,
+      "speed_unit": "px/s",
+      "turning_threshold_rad_s": 1.0
+    },
+    "calibration": {
+      "cm_per_px": null,
+      "known_length_cm": null,
+      "measured_length_px": null
+    },
+    "confidence": {
+      "missing_policy": "allow",
+      "threshold": 0.95
+    },
+    "interpolation": {
+      "enabled": true,
+      "include_outliers": false,
+      "max_gap_s": 0.2
+    },
+    "limits": {
+      "max_rows": 2000000,
+      "max_sensitivity_configs": 36,
+      "ml_workers": 1,
+      "preview_frames": 5000,
+      "tracking_bytes": 104857600,
+      "video_bytes": 524288000
+    },
+    "outliers": {
+      "max_speed": 400.0,
+      "unit": "px/s"
+    },
+    "selection": {
+      "animal_id": "synthetic_animal_0",
+      "keypoint": "center",
+      "recording_id": "demo_10000"
+    },
+    "smoothing": {
+      "method": "median",
+      "polynomial_order": 2,
+      "regularity_tolerance": 0.01,
+      "resolved_windows": [],
+      "window_s": 0.3
+    },
+    "timing": {
+      "expected_frame_step": 1,
+      "insert_missing_rows": true,
+      "max_interval_s": 0.09999999999999964
+    }
+  }
+]

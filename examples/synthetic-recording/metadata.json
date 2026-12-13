@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "source_type": "synthetic",
+  "title": "SYNTHETIC DEMO · seed 10000",
+  "recording_id": "demo_10000",
+  "subject_id": null,
+  "original_filenames": [],
+  "source_url": null,
+  "citation": "ABIL deterministic geometric simulator",
+  "license": "MIT (project-generated synthetic data)",
+  "coordinate_origin": "top-left",
+  "image_width": 640,
+  "image_height": 480,
+  "frame_origin": 0,
+  "frame_offset": 0,
+  "time_origin_s": 0.0,
+  "timestamp_source": "generator frame / 30",
+  "fps": 30.0,
+  "coordinate_transform": {},
+  "confidence_meaning": "native score; not a calibrated correctness probability",
+  "extra": {
+    "seed": 10000,
+    "nominal_playback_s": 60,
+    "observation_span_s": 59.96666666666667,
+    "arena_bounds": [
+      0,
+      640,
+      0,
+      480
+    ],
+    "landmarks": {
+      "center": "trajectory analysis point",
+      "nose": "15 px tangent offset",
+      "tail_base": "-18 px tangent offset"
+    },
+    "corruption_events": [
+      {
+        "kind": "short_dropout",
+        "frames": [
+          300,
+          302
+        ]
+      },
+      {
+        "kind": "long_dropout",
+        "frames": [
+          900,
+          944
+        ]
+      },
+      {
+        "kind": "low_score",
+        "frames": [
+          600,
+          605
+        ]
+      },
+      {
+        "kind": "isolated_spike",
+        "frame": 1200,
+        "keypoint": "center"
+      }
+    ],
+    "noise_sd_px": 0.65,
+    "truth_role": "separate evaluation only, never substituted for observations"
+  }
+}

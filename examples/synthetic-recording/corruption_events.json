@@ -1,0 +1,28 @@
+[
+  {
+    "kind": "short_dropout",
+    "frames": [
+      300,
+      302
+    ]
+  },
+  {
+    "kind": "long_dropout",
+    "frames": [
+      900,
+      944
+    ]
+  },
+  {
+    "kind": "low_score",
+    "frames": [
+      600,
+      605
+    ]
+  },
+  {
+    "kind": "isolated_spike",
+    "frame": 1200,
+    "keypoint": "center"
+  }
+]

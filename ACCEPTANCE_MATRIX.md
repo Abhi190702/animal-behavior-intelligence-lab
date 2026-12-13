@@ -53,12 +53,12 @@ Evidence comes from actual local execution on Windows 11 x64 / CPython 3.13.2. S
 | §22 Core without optional packages | .venv-core installed wheel | 99 passed, 12 deliberate optional skips; outside-repository demo/doctor | passed |
 | §24 Optional test separation | pytest markers | 12 passed, 95 deselected at separate extras run; no skips | passed |
 | §24 Lint/format/pip/build/doctor | quality gate commands | all executed with exit 0; logs/XML in outputs | passed |
-| §20/24 Docker build/run | Dockerfile and compose.yaml | Docker Desktop Linux engine pipe absent | blocked; configuration only |
-| §24 Hosted CI | .github/workflows/ci.yml | configuration supplied, no remote execution | not run |
-| Python 3.11 / Linux compatibility | declared targets and CI | no local 3.11/Linux execution | not run; Windows 3.13.2 verified |
+| §20/24 Docker build/run | Dockerfile and compose.yaml | hosted run 49076560550 built image, passed container doctor and live HTTP health check | passed in hosted Linux; local engine unavailable |
+| §24 Hosted CI | .github/workflows/ci.yml | runs 49076279809 and 49076560550 completed successfully | passed; see PUBLICATION_STATUS.md for final revision |
+| Python 3.11 / Linux compatibility | declared targets and CI | hosted Windows/Linux, Python 3.11/3.13 matrix passed | passed on hosted runners |
 | §25 Docs and learning deliverables | README/docs/LICENSE/CONTRIBUTING/CITATION | actual examples, methods, limitations and verification records reviewed | passed |
 | Native inference/3D/cloud/live cameras/diagnosis | specification boundary | deliberately excluded | outside scope |
 
-Latest complete-suite result: **111 passed, zero failures, zero skips, in 78.29 seconds**, exit 0 (`outputs/pytest-all-current.xml`). Core-only wheel result: **99 passed, 12 deliberate optional skips in 53.21 seconds**, exit 0 (`outputs/pytest-core.xml`). Earlier complete runs passed 103, 107 and 110 tests as coverage expanded; the final suite adds malformed YAML and configurable import caps.
+Original application delivery: **111 passed, zero failures, zero skips, in 78.29 seconds**, exit 0 (`outputs/pytest-all-current.xml`). Core-only wheel result: **99 passed, 12 deliberate optional skips in 53.21 seconds**, exit 0 (`outputs/pytest-core.xml`). The publication extension adds statistical and artifact verification; see PUBLICATION_STATUS.md for the latest full-suite evidence.
 
 Accessible deliverables: outputs/verified-demo/report.html, bundle.zip and manifest.json; outputs/verified-sensitivity; outputs/video-example; outputs/ml-example-verified. No real-animal biological validation is claimed.

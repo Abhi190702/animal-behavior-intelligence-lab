@@ -79,4 +79,8 @@ Live in-app browser checks loaded the demo, ran analysis, displayed expected met
 
 The real browser download attempt was **blocked by the browser permission gate**: it reported declined authority for downloading from the local site. The action was not retried through another browser or download mechanism. Actual browser file-picker upload and video playback remain **not inspected**. Artifact generation and ZIP integrity are tested locally, which is distinct from browser download verification.
 
-`docker version` found the Docker client but could not connect to the Docker Desktop Linux engine named pipe. The engine is not running. Docker build/run are **blocked**, with Dockerfile/compose supplied only. Compose binds `127.0.0.1:8501`. CI YAML is supplied for Linux/Windows and Python 3.11/3.13, but **hosted CI was not run**.
+`docker version` found the Docker client but could not connect to the local Docker Desktop Linux engine named pipe. Local Docker execution remains unavailable. During the authorized publication extension, [hosted CI](https://github.com/Abhi190702/animal-behavior-intelligence-lab/actions/runs/49076560550) successfully built the Docker image, ran `abil doctor` inside it and started the dashboard with a passing HTTP health check. The Windows/Linux and Python 3.11/3.13 core matrix, optional tests and a 36-analysis study smoke run also passed. Compose binds `127.0.0.1:8501`.
+
+## Publication extension
+
+The 100-replicate protocol, execution evidence, paper and data card live in `research/`. [Publication status](../PUBLICATION_STATUS.md) tracks the final result, release and deployment checks. Study uncertainty is calculated across simulation noise realizations, not frames or animals. New statistical tests verify reproducible bootstrap intervals, finite-input enforcement, expected means, retained interpolation-off groups and duplicate-seed rejection.

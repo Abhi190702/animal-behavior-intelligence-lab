@@ -1,0 +1,9 @@
+{
+  "tests": 117,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_s": 211.119,
+  "command": "python -m pytest -q --basetemp .pytest-publication-final --junitxml=outputs/pytest-publication.xml",
+  "platform": "Windows 11 x64 / Python 3.13.2"
+}

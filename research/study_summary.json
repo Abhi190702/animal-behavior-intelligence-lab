@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "synthetic_only": true,
+  "replicates": 100,
+  "observation_rows": 540000,
+  "truth_rows": 540000,
+  "center_samples": 180000,
+  "configurations_executed": 1800,
+  "nominal_minutes": 100,
+  "observed_span_s_per_recording": 59.96666666666667,
+  "paired_median_0_1_minus_none": {
+    "coordinate_rmse_px": {
+      "n": 100,
+      "mean": -0.21047867582558136,
+      "ci_low": -0.21179563272979365,
+      "ci_high": -0.20906395520243878
+    },
+    "path_bias_percent": {
+      "n": 100,
+      "mean": -41.02047297818145,
+      "ci_low": -41.23028943152243,
+      "ci_high": -40.79565935899264
+    },
+    "shared_bias_percent": {
+      "n": 100,
+      "mean": -41.207189255758166,
+      "ci_low": -41.85284718067189,
+      "ci_high": -40.56817494159376
+    }
+  },
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "pydantic": "2.14.4",
+    "animal-behavior-intelligence-lab": "0.1.0"
+  },
+  "dataset_zip_sha256": "5503589af433dd2cadcfc828d368d746982b2f1110865f4c0dac31f2c804ebd6",
+  "dataset_zip_bytes": 32957930,
+  "elapsed_this_invocation_s": 978.2469698000059,
+  "workers": 4
+}

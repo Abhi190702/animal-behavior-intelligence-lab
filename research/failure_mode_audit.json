@@ -1,0 +1,10 @@
+{
+  "analysis": "post hoc explanatory diagnostic, not a prespecified outcome",
+  "threshold": 0.95,
+  "spike_below_threshold": 36,
+  "spike_and_both_neighbors_pass_then_spike_rejected": 25,
+  "spike_passes_but_neighbor_missing_so_coordinate_retained": 39,
+  "total_replicates": 100,
+  "source": "confidence values at frames 1199,1200,1201 for center in all 100 exported tracking.csv files",
+  "parameter_changes": false
+}

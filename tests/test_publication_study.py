@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 spec = importlib.util.spec_from_file_location(
@@ -34,3 +35,26 @@ def test_bootstrap_is_repeatable_and_translation_equivariant():
 def test_missing_or_invalid_replicates_are_not_silently_excluded(values):
     with pytest.raises(ValueError):
         study.bootstrap_mean(values)
+
+
+def test_aggregation_keeps_interpolation_off_and_uses_replicates():
+    table = pd.DataFrame(
+        [
+            {
+                "seed": seed,
+                "confidence_threshold": 0.8,
+                "interpolation_gap_s": gap,
+                "median_window_s": 0,
+                **{metric: float(seed) for metric in study.METRICS},
+            }
+            for gap in [np.nan, 0.2]
+            for seed in [1, 3]
+        ]
+    )
+    result = study.aggregate(table)
+    assert len(result) == 2 * len(study.METRICS)
+    assert result.interpolation_gap_s.isna().sum() == len(study.METRICS)
+    assert (result.n == 2).all()
+    assert (result["mean"] == 2).all()
+    with pytest.raises(ValueError, match="Duplicate seed"):
+        study.aggregate(pd.concat([table, table.iloc[[0]]]))

@@ -90,6 +90,8 @@ Figure 1. Mean coordinate RMSE, candidate-matched path bias and processed covera
 
 Mean shared-intersection duration was {{shared_time}} s per recording. Confidence 0.95 without interpolation and smoothing retained {{strict_coverage}}% processed coverage, compared with {{base_coverage}}% at confidence 0.8 without interpolation and smoothing. A confidence score that is independent of the ordinary coordinate noise cannot justify treating its highest values as calibrated accuracy estimates. This design makes the loss of support especially visible.
 
+A post hoc diagnostic audit explains the elevated coordinate RMSE at threshold 0.95. The planted spike was below threshold in 36 replicates. In 25, the spike and both neighbors passed confidence filtering and the conservative isolated-spike rule rejected it. In the other 39, the spike passed but at least one neighbor did not, so the rule lacked its required context and retained that coordinate. Coordinate RMSE includes such valid isolated samples; unresolved excessive transitions break movement support instead of becoming valid travel. Thus coordinate error and interval-based path error describe different supports. These counts explain an observed interaction; they were not a prespecified outcome, and no parameters were changed in response.
+
 ![Coverage and error by replicate](figures/coverage_error.png)
 
 Figure 2. Each point is one configuration in one noise replicate. Coordinate error must be interpreted together with retained time. The same replicate appears repeatedly across settings; the 1,800 plotted points are not 1,800 independent recordings.

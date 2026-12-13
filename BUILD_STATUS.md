@@ -1,6 +1,8 @@
-# Build status — completed local delivery
+# Build status — application complete; publication extension
 
 Updated 13 December 2026, Asia/Calcutta. Target remains the unchanged ABIL_CODEX_MASTER_PROMPT.md v1.0. No unrelated Desktop work or parent Git state was modified.
+
+The user subsequently authorized public GitHub publication under Abhi190702, a larger synthetic study and a research manuscript. A project-local Git repository now exists and source is pushed. PUBLICATION_STATUS.md is the continuation record for this extension; the original local-delivery record below remains historical evidence. Hosted Windows/Linux 3.11/3.13, optional features, Docker build/health and a study smoke run have now passed (run 49076560550), superseding the original hosted/Docker verification boundary below.
 
 ## Milestones and observed evidence
 
