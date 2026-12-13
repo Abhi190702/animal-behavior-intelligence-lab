@@ -1,4 +1,4 @@
-# Publication status and continuation
+# Publication status — published and verified
 
 Updated 13 December 2026. User explicitly authorized public GitHub publication and specified Abhi190702.
 
@@ -12,8 +12,12 @@ Updated 13 December 2026. User explicitly authorized public GitHub publication a
 - Final local suite: **117 passed**, zero failures/errors/skips, 211.15 s console time (211.119 s JUnit suite time). Ruff check/format, pip check, build and doctor passed.
 - Artifact audit passed: 100 complete seeds, 1,800 rows, finite metrics, coverage/support bounds, expected threshold equivalence, bootstrap bounds, 21 artifact checksums and 16 local site links. Included example recording was analyzed through the CLI and exported successfully.
 - Static result home and HTML manuscript inspected in the local browser; both chart images loaded. No browser file download was attempted during publication work.
-- GitHub Pages is configured for Actions at https://abhi190702.github.io/animal-behavior-intelligence-lab/. Final artifact push, release upload and public deployment checks remain pending.
+- GitHub Pages deployed successfully: https://abhi190702.github.io/animal-behavior-intelligence-lab/ (run 49077627771). Public HTTP checks returned 200 with byte-for-byte SHA-256 matches for the home page, HTML paper, PDF, aggregate CSV, primary figure and interactive example report.
+- Public prerelease v0.1.0 created: https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/tag/v0.1.0. All five assets uploaded and GitHub's stored SHA-256 digests matched local dataset ZIP, PDF, publication ZIP, wheel and source archive.
+- Published scientific/artifact commit: `d72839a0b4481f43eb0880b32eb321ba2bc9c5d8`. Its hosted CI run 49077627809 completed successfully, including the committed publication integrity audit. Later documentation/deployment maintenance does not change the frozen study results or release assets.
 
 Dataset ZIP: 32,957,930 bytes; SHA-256 `5503589af433dd2cadcfc828d368d746982b2f1110865f4c0dac31f2c804ebd6`. The study is complete and need not be rerun to resume publication. Results are conditional on one synthetic trajectory; a post hoc diagnostic explains retained spike coordinates in 39 strict-threshold replicates without changing the protocol or settings.
 
-Remaining publication work: push final generated artifacts, observe hosted CI and Pages, upload the release assets and verify public URLs/checksums. Keep the local environments, caches, private datasets and trusted executable model registry out of Git.
+Evidence is preserved in docs/publication_verification.json, research/local_verification.json, research/hosted_verification.json and research/publication_manifest.json. Temporary API connection resets occurred during verification; a subsequent public REST read succeeded and all five digest comparisons passed. No credentials were exposed or stored in the repository.
+
+The requested source, study, results website, manuscript and release are published. The public site is static; the Streamlit application runs locally. Real-animal validation, actual upstream DLC/SLEAP recordings, browser file-picker/video playback checks and the previously denied local browser report download remain outside verified claims. Local Docker remains unavailable, but hosted Docker build and runtime health passed. No private data, environments, caches or executable model registry were committed.

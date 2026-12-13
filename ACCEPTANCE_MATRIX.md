@@ -62,3 +62,19 @@ Evidence comes from actual local execution on Windows 11 x64 / CPython 3.13.2. S
 Original application delivery: **111 passed, zero failures, zero skips, in 78.29 seconds**, exit 0 (`outputs/pytest-all-current.xml`). Core-only wheel result: **99 passed, 12 deliberate optional skips in 53.21 seconds**, exit 0 (`outputs/pytest-core.xml`). The publication extension adds statistical and artifact verification; see PUBLICATION_STATUS.md for the latest full-suite evidence.
 
 Accessible deliverables: outputs/verified-demo/report.html, bundle.zip and manifest.json; outputs/verified-sensitivity; outputs/video-example; outputs/ml-example-verified. No real-animal biological validation is claimed.
+
+## Authorized publication extension
+
+| Requirement | Actual evidence | Status |
+|---|---|---|
+| Isolated public GitHub repository | Abhi190702/animal-behavior-intelligence-lab; source pushed on codex/publication; parent Desktop Git unchanged | passed |
+| Large generated sample dataset | 100 noise realizations, 540,000 observation rows plus 540,000 truth rows; ZIP 32,957,930 bytes, stored SHA-256 verified | passed; one fixed trajectory, not animal diversity |
+| Complete prespecified experiment | 1,800 configurations, 100 checkpoints, source hashes, 144 aggregate metric rows and paired bootstrap contrasts | passed |
+| Research paper and explanation | nine-page PDF, Markdown/HTML, figures, references, data card and plain-language guide; rendered pages visually reviewed | passed; technical manuscript, not peer reviewed |
+| Local application and statistical tests | final 117 passed, no failures/errors/skips, 211.15 s | passed |
+| Publication integrity | 21 artifact hashes, expected seed/settings/support bounds, 16 local links; Git-blob hashes matched too | passed |
+| Hosted verification on published study commit | CI run 49077627809; Windows/Linux 3.11/3.13, extras, study smoke/artifact audit and Docker health | passed |
+| Public result website | Pages run 49077627771; six public resources returned HTTP 200 and matched local hashes | passed |
+| Versioned release | v0.1.0 public prerelease; all five uploaded asset sizes and stored digests verified | passed |
+
+See PUBLICATION_STATUS.md and docs/publication_verification.json for URLs, exact hashes and remaining boundaries.

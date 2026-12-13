@@ -2,7 +2,7 @@
 
 Updated 13 December 2026, Asia/Calcutta. Target remains the unchanged ABIL_CODEX_MASTER_PROMPT.md v1.0. No unrelated Desktop work or parent Git state was modified.
 
-The user subsequently authorized public GitHub publication under Abhi190702, a larger synthetic study and a research manuscript. A project-local Git repository now exists and source is pushed. PUBLICATION_STATUS.md is the continuation record for this extension; the original local-delivery record below remains historical evidence. Hosted Windows/Linux 3.11/3.13, optional features, Docker build/health and a study smoke run have now passed (run 49076560550), superseding the original hosted/Docker verification boundary below.
+The user subsequently authorized public GitHub publication under Abhi190702, a larger synthetic study and a research manuscript. This extension is complete: a project-local repository, public result site and v0.1.0 release are published; 100 noise realizations / 1,800 configurations completed; nine-page paper and explanatory guide delivered. Final local tests: 117 passed. Published commit d72839a passed hosted CI (49077627809), including Windows/Linux 3.11/3.13, optional features, Docker build/health and study/artifact checks. Pages deployed (49077627771); six public files and all five release asset hashes verified. PUBLICATION_STATUS.md and docs/publication_verification.json hold the current continuation/evidence record; the original local-delivery record below remains historical evidence.
 
 ## Milestones and observed evidence
 

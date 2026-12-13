@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-13",
+  "published_commit": "d72839a0b4481f43eb0880b32eb321ba2bc9c5d8",
+  "repository": "https://github.com/Abhi190702/animal-behavior-intelligence-lab",
+  "release": "https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/tag/v0.1.0",
+  "site": "https://abhi190702.github.io/animal-behavior-intelligence-lab/",
+  "ci": {
+    "run_id": 49077627809,
+    "conclusion": "success"
+  },
+  "pages": {
+    "run_id": 49077627771,
+    "conclusion": "success"
+  },
+  "assets": [
+    {
+      "name": "animal_behavior_intelligence_lab-0.1.0-py3-none-any.whl",
+      "bytes": 82275,
+      "sha256_verified": true,
+      "digest": "sha256:1a891b9c818e6e520afff5530867a5d91aba5f1eee77fb58a24c57f2ba5959a6",
+      "url": "https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/download/v0.1.0/animal_behavior_intelligence_lab-0.1.0-py3-none-any.whl"
+    },
+    {
+      "name": "animal_behavior_intelligence_lab-0.1.0.tar.gz",
+      "bytes": 151549,
+      "sha256_verified": true,
+      "digest": "sha256:06ee4db44e0bf6e9cc664d545f23e54ab3291438c78857d84f648e2008ae61a6",
+      "url": "https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/download/v0.1.0/animal_behavior_intelligence_lab-0.1.0.tar.gz"
+    },
+    {
+      "name": "paper.pdf",
+      "bytes": 287500,
+      "sha256_verified": true,
+      "digest": "sha256:d6bcf88a28d50a022f27dca2f3127fb5d4899d31d3a66b3192c3d2f6270139fb",
+      "url": "https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/download/v0.1.0/paper.pdf"
+    },
+    {
+      "name": "publication-artifacts.zip",
+      "bytes": 739858,
+      "sha256_verified": true,
+      "digest": "sha256:b423e9ba5e840caec8a317e205f1bafc0da074adf0f990af44069a334b5b0f2c",
+      "url": "https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/download/v0.1.0/publication-artifacts.zip"
+    },
+    {
+      "name": "synthetic-dataset.zip",
+      "bytes": 32957930,
+      "sha256_verified": true,
+      "digest": "sha256:5503589af433dd2cadcfc828d368d746982b2f1110865f4c0dac31f2c804ebd6",
+      "url": "https://github.com/Abhi190702/animal-behavior-intelligence-lab/releases/download/v0.1.0/synthetic-dataset.zip"
+    }
+  ],
+  "public_http_checks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 6925,
+      "sha256_match": true
+    },
+    {
+      "path": "paper.html",
+      "status": 200,
+      "bytes": 25723,
+      "sha256_match": true
+    },
+    {
+      "path": "paper.pdf",
+      "status": 200,
+      "bytes": 287500,
+      "sha256_match": true
+    },
+    {
+      "path": "aggregate_results.csv",
+      "status": 200,
+      "bytes": 12276,
+      "sha256_match": true
+    },
+    {
+      "path": "figures/preprocessing.png",
+      "status": 200,
+      "bytes": 159087,
+      "sha256_match": true
+    },
+    {
+      "path": "example-report.html",
+      "status": 200,
+      "bytes": 5370784,
+      "sha256_match": true
+    }
+  ]
+}
